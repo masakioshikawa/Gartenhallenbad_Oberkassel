@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>更衣個室の連動ロック ｜ Gartenhallenbad Oberkassel</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fcfbf5;--ink:#123240;--light:#526b73;--teal:#086c79;--line:#d2ddda;--red:#b43e23}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 "Helvetica Neue","Hiragino Kaku Gothic ProN","Yu Gothic",Arial,sans-serif}
+main{width:min(1210px,94%);margin:auto;padding:23px 10px 26px}
+header,aside,.legend,.band,.switch,.segment,button{display:flex;align-items:center}
+header,.band{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:17px;gap:15px}
+h1{font-size:clamp(22px,2.8vw,34px);line-height:1.4;margin:5px 0 0;letter-spacing:.015em}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.11em;color:var(--teal)}
+.epoch{font-size:13px;color:var(--light);text-align:right;line-height:1.7}
+.epoch strong{font-size:21px;color:var(--ink)}
+.band{padding:18px 0 14px;gap:12px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;white-space:nowrap;justify-content:center;gap:9px;cursor:pointer;border:none;border-radius:6px;min-height:42px;padding:7px 15px;background:none;color:inherit;transition:background .15s;touch-action:manipulation}
+button:hover{background:#dfe9e6}
+button:focus-visible,input:focus-visible{outline:3px solid #2e95b8;outline-offset:4px}
+.segment{border:1px solid var(--line);border-radius:9px;padding:3px;background:#f0f3ed;gap:2px}
+.segment button{flex:1}
+.segment b{font-size:11px;font-weight:600;opacity:.8;font-variant-numeric:tabular-nums}
+.segment button[aria-pressed=true]{background:var(--teal);color:white}
+#replay{background:var(--ink);color:white;border:1px solid var(--ink);border-radius:8px;min-height:49px}
+#symbol:empty{display:block;width:0;height:0;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor}
+#symbol.pause{width:10px;height:12px;border:0;border-left:3px solid currentColor;border-right:3px solid currentColor}
+#replay:hover{background:#275467}
+.switch{gap:8px}
+#dir{border:1px solid var(--line);min-height:49px;border-radius:8px;font-size:14px}
+#dir svg{width:19px;height:19px}
+.diagram{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(310px,1fr);gap:24px;align-items:center}
+.figure{background:radial-gradient(#bfcec986 .81px,transparent 1px) 3px 5px /18px 18px,#eef2ed;border:1px solid #d9e3de;border-radius:12px;overflow:hidden;position:relative}
+svg{display:block;width:100%}
+svg text{font-family:inherit;fill:var(--ink);font-weight:600}
+.legend{position:absolute;right:14px;bottom:10px;font-size:13px;font-weight:600;gap:7px;cursor:pointer;background:#fcfbf5ed;padding:6px 10px;border-radius:6px;border:1px solid var(--line)}
+input{margin:0;width:17px;height:17px;accent-color:var(--teal)}
+aside{flex-direction:column;align-items:stretch;padding:0 4px}
+h2{font-size:clamp(18px,2vw,23px);line-height:1.45;margin:7px 0}
+p{margin:0}
+#description{min-height:5.5em;font-size:15px}
+.detail{border-top:1px solid var(--line);padding-top:15px;margin-top:8px}
+.detail strong{font-size:14px}
+.detail p{font-size:13px;color:var(--light);margin-top:4px}
+#tag{font-size:13px;font-weight:bold;color:var(--red)}
+footer{border-top:1px solid var(--line);padding-top:13px;margin-top:18px;font-size:13px;color:var(--light)}
+footer strong{color:var(--ink)}
+footer a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:950px){
+ .diagram{gap:12px;grid-template-columns:minmax(0,1.65fr) minmax(283px,1fr)}
+ main{width:97%}button{padding:5px 10px;font-size:14px}
+ .legend{font-size:12px;right:7px;bottom:7px;padding:4px 8px}
+ #description{font-size:14px}
+}
+@media(max-width:760px){
+ main{max-width:610px;width:100%;padding:14px}
+ .diagram{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+ .segment,.switch{width:100%}
+ .band{gap:8px;padding:12px 0}
+ .switch button{flex:auto;min-height:41px!important}
+ .segment button{min-height:39px}
+ #description{min-height:0}
+ .detail{margin-top:14px}
+ .detail svg{max-width:410px;margin:auto}
+ h2{margin:3px 0 6px}
+ header{padding-bottom:12px}
+ .epoch strong{font-size:15px}
+ .epoch{font-size:11px}
+ .legend{padding:4px 6px;font-size:11px}
+ .kicker{font-size:10px;letter-spacing:.06em}
+}
+@media(max-width:440px){
+ .epoch{display:none}button{padding:4px 6px;gap:5px}
+ .figure{padding-bottom:26px}
+}
+@media(max-width:360px){
+ main{padding:10px}
+ .segment b{display:none}
+ .switch{gap:4px}
+ .switch button{font-size:12px!important;padding:4px}
+ #dir svg{width:15px;height:15px}
+}
+[hidden]{display:none!important}
+#language{display:flex;align-items:center;gap:2px;border:1px solid var(--line);background:#f0f3ed;border-radius:8px;padding:3px;flex:none}
+#language button{color:var(--teal);font-size:12px;letter-spacing:.01em;min-height:30px;padding:3px 10px;line-height:1.35}
+#language button[aria-pressed="true"]{background:var(--teal);color:white}
+header .epoch{margin-left:auto}
+:is(:lang(de),:lang(en)) h1{letter-spacing:-.02em;line-height:1.2}
+:is(:lang(de),:lang(en)) h2{letter-spacing:-.01em;line-height:1.28;text-wrap:balance}
+:is(:lang(de),:lang(en)) #description{line-height:1.58}
+:is(:lang(de),:lang(en)) footer{line-height:1.65}
+@media(max-width:950px){.epoch{display:none}#language button{padding:2px 9px}}
+@media(max-width:760px){
+ header{position:relative;display:block}
+ header>div:first-child{width:100%}
+ #language{position:absolute;top:0;right:0;padding:2px}
+ #language button{font-size:11px;min-height:28px;padding:2px 7px}
+ .kicker{padding-right:95px;line-height:1.45;min-height:33px;display:flex;align-items:center}
+ h1{margin-top:7px}
+}
+@media(max-width:440px){
+ .kicker{font-size:9.5px;letter-spacing:.05em}
+ :is(:lang(de),:lang(en)) h1{font-size:clamp(17px,5.42vw,23px)}
+ :is(:lang(de),:lang(en)) .segment b{display:none}
+}
+@media(max-width:358px){:is(:lang(de),:lang(en)) .segment button{padding:3px 5px;font-size:13px}}
+
+/* Leave room for three language buttons in the standalone header. */
+@media(max-width:760px){
+ .kicker{padding-right:122px}
+ header:has(#language[hidden]) .kicker{padding-right:0}
+}
+@media(min-width:441px) and (max-width:1100px){
+ .figure{padding-bottom:15px}
+}
+@media(max-width:390px){
+ :lang(en) .switch button{font-size:12px!important;padding-inline:5px;gap:4px}
+ :lang(en) #dir svg{width:15px;height:15px}
+}
+@media(min-width:761px) and (max-width:820px){
+ :lang(en) .switch button{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="kicker" lang="de">GARTENHALLENBAD OBERKASSEL &nbsp; / &nbsp; DÜSSELDORF</div>
+<h1>更衣個室の連動ロック</h1></div>
+<div class="epoch"><strong lang="de">Wechselkabine</strong><br>1970年代の記憶に基づく復元案</div>
+<div id="language" role="group" aria-label="言語">
+<button type="button" lang="ja" data-lang="ja" aria-label="日本語">日本語</button>
+<button type="button" lang="de" data-lang="de" aria-label="Deutsch" title="Deutsch">DE</button>
+<button type="button" lang="en" data-lang="en" aria-label="English" title="English">EN</button>
+</div>
+</header>
+<section class="band" aria-label="動きの操作">
+<div class="segment" role="group" aria-label="個室の状態">
+<button data-state="0"><b>01</b>開ける</button>
+<button data-state="1"><b>02</b>閉める・解錠</button>
+<button data-state="2"><b>03</b>施錠する</button>
+</div>
+<div class="switch">
+<button id="dir" title="行きと帰りを切り替える" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7H21L16 2M21 17H3L8 22"/></svg><span id="direction">行き　受付 → プール</span></button>
+<button id="replay"><span id="symbol" aria-hidden="true"></span><span id="playtext">一連の動きを見る</span></button>
+</div>
+</section>
+<div class="diagram">
+<div class="figure">
+<svg id="model" viewBox="0 0 786 555" role="img" aria-label="更衣個室の斜め上からの断面図。左右の扉を結ぶ一本の軸と、両端のレバーを赤で示す。">
+<defs>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2=".15"><stop stop-color="#bd8853"/><stop offset=".57" stop-color="#e3b279"/><stop offset="1" stop-color="#c49157"/></linearGradient>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f9f9f2"/><stop offset="1" stop-color="#d6ddd5"/></linearGradient>
+ <linearGradient id="floor" x1="0" y1="1" x2=".65" y2="0"><stop stop-color="#dfe5df"/><stop offset="1" stop-color="#b7c7c0"/></linearGradient>
+ <linearGradient id="brass"><stop stop-color="#fbde9c"/><stop offset="1" stop-color="#8f5828"/></linearGradient>
+ <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#086c79"/></marker>
+ <filter id="shade" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<g id="room"></g>
+<g id="dynamic"></g>
+</svg>
+<label class="legend"><input type="checkbox" id="ghost" checked>ベンチを透かす</label>
+</div>
+<aside>
+<div role="status" aria-live="polite"><div id="tag"></div><h2 id="title"></h2><p id="description"></p></div>
+<div class="detail">
+<strong>個室の中から見たレバーの向き</strong>
+<svg id="section" viewBox="0 0 396 166" role="img" aria-label="両扉を個室の内側から見た図。両端のレバーの回転方向は左右対称。"></svg>
+<p>赤は連結軸とレバーです。扉の下部だけを描き、ベンチの下が見えるように手前の壁を省いています。</p>
+</div>
+</aside>
+</div>
+<footer><strong>復元の根拠と限界　</strong>2013年の写真に見える木目の扉、タイル、ベンチ脇の金具と、当時の利用者の記憶をもとに作図しました。ベンチの下に両扉をつなぐ軸がある構造は、<a href="https://patents.google.com/patent/DE7324825U/en" target="_blank" rel="noopener noreferrer">西ドイツの実用新案 DE7324825U（1973年）</a>に従来品の例として明記されています。旧館の金具の形や寸法、回転角度、扉の開く向きは推定です。</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), te='#086c79', red='#be4027', dark='#8d2e1f', steel='#36555d', line='#758983';
+const validLang=v=>v==='de'||v==='ja'||v==='en';
+let lang='ja';
+const tr=(ja,de,en)=>lang==='de'?de:lang==='en'?en:ja;
+function startupLanguage(){
+ let framed;
+ try{framed=window.frameElement?.dataset.lang}catch{}
+ const configured=document.documentElement.dataset.initial;
+ const embedded=validLang(framed)?framed:configured;
+ if(validLang(embedded)&&window!==window.parent){
+  $('language').hidden=true;
+  document.querySelector('.kicker').style.paddingRight='0';
+ }
+ if(validLang(embedded))return embedded;
+ const param=new URLSearchParams(location.search).get('lang');
+ if(validLang(param))return param;
+ try{const saved=localStorage.getItem('oberkassel.lang');if(validLang(saved))return saved}catch{}
+ const primary=(navigator.language||'').toLowerCase().split('-')[0];
+ return validLang(primary)?primary:'ja';
+}
+const page=document.querySelector.bind(document);
+const originalFooter=page('footer').innerHTML;
+const footerDE='<strong>Grundlage der Rekonstruktion</strong> &nbsp; Die Türen in Holzoptik, die Fliesen und der Beschlag an der Sitzbank sind auf Fotos von 2013 zu sehen. Die Darstellung stützt sich auch auf Erinnerungen an das Bad in den 1970er-Jahren. Das <a href="https://patents.google.com/patent/DE7324825U/en" target="_blank" rel="noopener noreferrer">deutsche Gebrauchsmuster DE7324825U von 1973</a> beschreibt eine Welle unter der Sitzbank als damals übliche Lösung. Die genauen Maße und die Form der Beschläge, der Drehwinkel und die Öffnungsrichtung der Türen sind für das Oberkasseler Bad nicht belegt.';
+const footerEN="<strong>About this reconstruction</strong> &nbsp; Photographs from 2013 show the wood-grain doors, tiles and a fitting beside the bench. A former swimmer’s memories of the 1970s helped fill in the gaps. The <a href=\"https://patents.google.com/patent/DE7324825U/en\" target=\"_blank\" rel=\"noopener noreferrer\">West German utility model DE7324825U (1973)</a> describes a shaft under the bench connecting both doors as an existing design. The exact fittings, dimensions, rotation angle and direction in which the doors opened at Oberkassel are uncertain.";
+function setLang(next){
+ if(!validLang(next))return;
+ lang=next;
+ document.documentElement.lang=lang;
+ document.title=tr('更衣個室の連動ロック ｜ Gartenhallenbad Oberkassel','Die Wechselkabine | Gartenhallenbad Oberkassel',"Linked locks in the changing cubicle | Gartenhallenbad Oberkassel");
+ $('language').setAttribute('aria-label',tr('言語','Sprache',"Language"));
+ for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
+ page('h1').textContent=tr('更衣個室の連動ロック','So funktioniert die Wechselkabine',"Inside the changing cubicle");
+ page('.epoch').innerHTML=tr('<strong lang="de">Wechselkabine</strong><br>1970年代の記憶に基づく復元案','<strong>1970er-Jahre</strong><br>Rekonstruktion nach Erinnerungen',"<strong>1970s</strong><br>A reconstruction from memory");
+ page('.band').setAttribute('aria-label',tr('動きの操作','Animation steuern',"Animation controls"));
+ page('.segment').setAttribute('aria-label',tr('個室の状態','Türen und Verriegelung',"Doors and linked locks"));
+ $('dir').title=tr('行きと帰りを切り替える','Zwischen Hin- und Rückweg wechseln',"Reverse the direction of travel");
+ $('model').setAttribute('aria-label',tr('更衣個室の斜め上からの断面図。左右の扉を結ぶ一本の軸と、両端のレバーを赤で示す。','Schrägansicht der aufgeschnittenen Kabine. Rot markiert sind die gemeinsame Welle unter der Bank und die Hebel an beiden Enden.',"Cutaway view of the changing cubicle from above. The red shaft under the bench connects the two door levers, also shown in red."));
+ page('.legend').lastChild.textContent=tr('ベンチを透かす','Sitzbank transparent',"Transparent bench");
+ page('.detail strong').textContent=tr('個室の中から見たレバーの向き','Die beiden Hebel von innen gesehen',"The levers from inside the cubicle");
+ $('section').setAttribute('aria-label',tr('両扉を個室の内側から見た図。両端のレバーの回転方向は左右対称。','Die Türen von innen. Aus dieser Perspektive bewegen sich die beiden Hebel spiegelbildlich.',"Both doors viewed from inside. The levers turn in opposite directions as seen from here."));
+ page('.detail p').textContent=tr('赤は連結軸とレバーです。扉の下部だけを描き、ベンチの下が見えるように手前の壁を省いています。','Welle und Hebel sind rot markiert. Für den Blick unter die Bank ist die vordere Wand ausgeblendet. Von den Türen ist nur der untere Teil zu sehen.',"The shaft and levers are shown in red. The cutaway omits the near wall and the upper parts of both doors so you can see under the bench.");
+ page('footer').innerHTML=tr(originalFooter,footerDE,footerEN);
+ status();draw();
+}
+for(const b of document.querySelectorAll('[data-lang]'))b.onclick=()=>{
+ const next=b.dataset.lang;
+ setLang(next);
+ try{localStorage.setItem('oberkassel.lang',next)}catch{}
+ try{
+  if(window===window.parent&&location.protocol.startsWith('http')){
+   const url=new URL(location.href);url.searchParams.set('lang',next);
+   history.replaceState(history.state,'',url);
+  }
+ }catch{}
+};
+const p=(x,y,z=0)=>[115+233*x+105*y,344-73*x+121*y-206*z];
+const dot=([x,y],r,c,b='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+w+'"/>';
+const stroke=(a,b,c=steel,w=1,o=1,more='')=>'<path d="M'+a+'L'+b+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'" stroke-linecap="round" '+more+'/>';
+const poly=(arr,c,s=line,w=1,o=1,more='')=>'<polygon points="'+arr.join(' ')+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linejoin="round" opacity="'+o+'" '+more+'/>';
+const txt=(x,y,t,size=17,anchor='middle',color='#123240',w=600)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+anchor+'" style="fill:'+color+';font-weight:'+w+'">'+t+'</text>';
+const rect=(x,y,w,h,c,s='none',r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" stroke="'+s+'" rx="'+r+'"/>';
+const flat=(a,b,c,d,z=0)=>[p(a,c,z),p(b,c,z),p(b,d,z),p(a,d,z)];
+const vertical=(a,b,c,d,z,Z)=>[p(a,b,z),p(c,d,z),p(c,d,Z),p(a,b,Z)];
+const edge=(a,b,c,d)=>poly(vertical(a,b,c,d,0,-.055),'#98afa6');
+const ring=(a,r=9)=>dot(a,r,dark,'#fff9eb',1.6)+dot(a,r*.61,'#f06840')+dot(a,r*.24,'#ffe2b7');
+function tiled(x,y,a,b,n){
+ let s=poly(vertical(x,y,a,b,.1,.91),'url(#wall)','#738984',1.3);
+ for(let i=1;i<n;i++){
+  let X=x+(a-x)*i/n,Y=y+(b-y)*i/n;
+  s+=stroke(p(X,Y,.1),p(X,Y,.91),line,.95,.65);
+ }
+ for(let i=1;i<5;i++)s+=stroke(p(x,y,.1+.162*i),p(a,b,.1+.162*i),line,.95,.65);
+ return s;
+}
+function room(){
+ let s=poly(flat(-.035,1.9,0,1.42,-.068),'#677c6b','none',0,.25,'filter="url(#shade)"')+edge(0,0,0,1.35)+edge(0,1.35,1.82,1.35)+poly(flat(0,1.82,0,1.35),'url(#floor)');
+ for(let i=1;i<36;i++)s+=stroke(p(i*1.82/36,0),p(i*1.82/36,1.35),'#fafcf6',.95,.7);
+ for(let i=1;i<27;i++)s+=stroke(p(0,i*.05),p(1.82,i*.05),'#fafcf6',.95,.7);
+ s+=tiled(0,0,1.82,0,11);
+ s+=poly(flat(0,1.82,-.052,0,.91),'#fdfdf9');
+ for(let x of [0,1.82]){
+  for(let y of [.08,1.19])s+=stroke(p(x,y,.02),p(x,y,.13),steel,5)+stroke(p(x,y,.02),p(x,y,.13),'#c8d5ce',2);
+  s+=tiled(x,0,x,.16,1)+tiled(x,.9,x,1.35,3);
+  for(let y of [0,.9])s+=poly(flat(x-.035,x,y,y===0?.16:1.35,.91),'#fcfcf6');
+  for(let z of [.21,.77])s+=stroke(p(x,.16,z-.038),p(x,.16,z+.038),steel,6)+stroke(p(x,.16,z-.038),p(x,.16,z+.038),'#c1d2ca',2);
+ }
+ return s;
+}
+$('room').innerHTML=room();
+function door(i,a){
+ let t=a*Math.PI/2,fx=u=>i*1.82+(1-2*i)*u*Math.sin(t),fy=u=>.16+u*Math.cos(t);
+ let s=poly(vertical(fx(0),fy(0),fx(.74),fy(.74),.115,.87),'url(#wood)','#754826',1.7);
+ for(let i=1;i<43;i++){
+  let u=i*.74/43;
+  s+=stroke(p(fx(u),fy(u),.12),p(fx(u),fy(u),.865),i%3?'#a7682a':'#ffebbd',1+.4*Math.sin(i*3),.19+.14*Math.sin(i*7));
+ }
+ s+=stroke(p(fx(.74),fy(.74),.115),p(fx(.74),fy(.74),.87),'#8c582c',3);
+ s+=stroke(p(fx(0),fy(0),.87),p(fx(.74),fy(.74),.87),'#f6d0a0',3);
+ s+=dot(p(fx(.655),fy(.655),.73),7,steel,'#e3e5d8',1.7)+dot(p(fx(.655),fy(.655),.746),2.3,'#9ab4b0');
+ return s;
+}
+function bench(){
+ let s=poly(vertical(.055,1.31,1.765,1.31,.416,.46),'#775436','#664735');
+ s+=poly(vertical(.055,.96,.055,1.31,.416,.46),'#97623b','#664735');
+ s+=poly(flat(.055,1.765,.96,1.31,.46),'#a77241','#714228',1.7);
+ for(let i=1;i<21;i++){
+  let y=.96+.35*i/21;
+  s+=stroke(p(.06,y,.46),p(1.76,y,.46),i%3?'#653919':'#f0b472',1,.23);
+ }
+ for(let x of [.11,1.71])for(let y of [1.04,1.22])s+=dot(p(x,y,.46),3,'url(#brass)','#80582a');
+ return s;
+}
+const seat=bench();
+function latch(i,ang,ghost){
+ let x=i?1.775:.045,A=p(x,1.06,.36),B=p(x,1.06-.285*Math.sin(ang),.36-.285*Math.cos(ang));
+ return stroke(A,B,'#fff9ed',15)+stroke(A,B,dark,12)+stroke(A,B,red,9)+stroke(A,B,'#f58254',3)+ring(A)+dot(B,6.4,dark)+dot(B,3.4,'#ffb281');
+}
+function endView(i,opening,angle){
+ let s='<g transform="translate('+(i*202+4)+',0)">';
+ s+=txt(93,22,i?tr('プール側','Zum Becken',"Pool side"):tr('受付側','Zur Kasse',"Reception side"),15);
+ s+='<g transform="translate('+(i?0:186)+',121) scale('+(i?1:-1)+',1)">';
+ s+=rect(1,-83,183,99,'#e8eee9','#bdccc6',5);
+ s+=rect(12,-77,15,73,'#fbfcf6',line)+rect(124,-77,51,73,'#fbfcf6',line);
+ for(let y=-59;y<0;y+=18)s+=stroke([124,y],[175,y],line,.65);
+ for(let x of [141,158])s+=stroke([x,-76],[x,-4],line,.65);
+ let w=Math.max(4,97*Math.cos(opening*Math.PI/2));
+ s+=rect(27,-77,w,72,'url(#wood)','#8c582c');
+ if(w>10)s+=stroke([24+w,-76],[24+w,-6],'#97613c',2);
+ s+=rect(132,-50,39,7,'#9e683d','#764627');
+ let A=[145,-37],B=[145-37*Math.sin(angle),-37+37*Math.cos(angle)];
+ s+='<path d="M145,0 A37,37 0 0 1 108,-37" fill="none" stroke="#b43e23" stroke-dasharray="3 3" stroke-width="1.6"/>';
+ s+=stroke(A,B,'#fffbec',11)+stroke(A,B,red,8)+ring(A,7)+dot(B,4,dark);
+ return s+'</g></g>';
+}
+let state=2,q=2,back=false,running=false,version=0;
+const titles=['個室を通り抜ける','両扉を閉じる','一本の軸で両扉を施錠'];
+const descriptions=['受付側の通路から個室に入ります。着替えたら、反対側の扉から裸足でプールへ向かいます。','二枚の扉を閉じても、レバーが下向きの間はまだ開けられます。ベンチの下には扉から扉へ一本の軸が通っています。','軸を回すと、両端のレバーが同時に上がり、二枚の扉の内側にかかります。逆に回すと両方の扉が開けられます。'];
+const titlesDE=['Durch die Wechselkabine','Beide Türen geschlossen','Eine Welle für beide Türen'];
+const descriptionsDE=['Von der Kasse geht es mit Straßenschuhen über den Stiefelgang in die Kabine. Nach dem Umziehen führt die andere Tür zum Barfußgang.','Solange die Hebel nach unten zeigen, lassen sich beide Türen öffnen. Unter der Sitzbank verbindet eine Welle die beiden Hebel.','Dreht sich die Welle, schwenken beide Hebel gleichzeitig vor die Türen und verriegeln sie. Eine Drehung zurück gibt beide Türen wieder frei.'];
+const titlesEN=["Walking through the cubicle", "Closed but still unlocked", "One shaft locks both doors"];
+const descriptionsEN=["Enter from the reception side in your street shoes. After changing, step through the opposite door into the barefoot corridor leading to the pool.", "You can still open either door while the levers point down. A shaft under the bench connects the two levers.", "Turning the shaft raises both levers at once. Each lever swings across the inside of a door, holding it shut. Turning the shaft back releases both doors."];
+function status(){
+ $('title').textContent=tr(titles,titlesDE,titlesEN)[state];
+ $('description').textContent=state===0&&back?tr('プール側の裸足の通路から個室に入ります。着替えたら、反対側の扉から受付側の通路に戻ります。','Nach dem Schwimmen geht es vom Barfußgang in die Kabine. Nach dem Umziehen führt die andere Tür zum Stiefelgang und zurück zur Kasse.',"After swimming, step into the cubicle from the barefoot corridor. Change, then leave through the opposite door to return to reception."):tr(descriptions,descriptionsDE,descriptionsEN)[state];
+ $('tag').textContent=tr(['01　通行','02　未施錠','03　施錠'],['01  ·  Offen','02  ·  Unverriegelt','03  ·  Verriegelt'],['01  ·  Open','02  ·  Unlocked','03  ·  Locked'])[state];
+ const labels=tr(['開ける','閉める・解錠','施錠する'],['Öffnen',state===2?'Entriegeln':'Schließen','Verriegeln'],['Open',state===2?'Unlock':'Close','Lock']);
+ document.querySelectorAll('[data-state]').forEach(b=>{
+  b.setAttribute('aria-pressed',String(+b.dataset.state===state));
+  b.lastChild.textContent=labels[+b.dataset.state];
+ });
+ $('dir').setAttribute('aria-pressed',String(back));
+ $('direction').textContent=back?tr('帰り　プール → 受付','Becken → Kasse',"Pool → Reception"):tr('行き　受付 → プール','Kasse → Becken',"Reception → Pool");
+ $('symbol').classList.toggle('pause',running);$('playtext').textContent=running?tr('停止する','Anhalten',"Pause"):tr('一連の動きを見る','Ablauf ansehen',"Play sequence");
+}
+function draw(){
+ const open=Math.max(0,1-q),angle=Math.max(0,q-1)*Math.PI/2,ghost=$('ghost').checked;
+ let s='';
+ if(open>.01){
+  let a=p(-.32,.43,.20),b=p(2.31,.43,.20);
+  s+='<g opacity="'+open+'">'+stroke(back?b:a,back?a:b,te,7,.92,'marker-end="url(#arrow)" stroke-dasharray="13 12"')+'</g>';
+ }
+ s+=door(1,open)+door(0,open);
+ if(open>.01)s+=tiled(0,.9,0,1.35,3)+poly(flat(-.035,0,.9,1.35,.91),'#fcfcf6');
+ let A=p(.045,1.06,.36),B=p(1.775,1.06,.36);
+ s+='<g opacity="'+(ghost?.24:1)+'">'+seat+'</g>';
+ s+=stroke(A,B,'#fffbed',12)+stroke(A,B,dark,9)+stroke(A,B,red,6)+stroke(A,B,'#f89b66',2);
+ s+=latch(1,angle)+latch(0,angle);
+ if(!ghost)s+=seat;
+ s+=txt(30,451,tr('受付側','Zur Kasse',"Reception side"),22,'start')+txt(30,475,lang==='en'?'Shoes on':'Stiefelgang',16,'start',te)+txt(753,89,tr('プール側','Zum Becken',"Pool side"),22,'end')+txt(753,114,lang==='en'?'Barefoot':'Barfußgang',16,'end',te);
+ s+=stroke([91,424],[151,403],te,1.6,1-open)+stroke([628,187],[664,128],te,1.6,1-open);
+ if(ghost){
+  let V=p(.95,1.06,.36);
+  s+=stroke(V,[V[0]+49,460],dark,1.7)+dot(V,4,dark)+txt(V[0]+52,488,tr('連結軸','Verbindungswelle',"Connecting shaft"),20,'middle',dark);
+ }
+ $('dynamic').innerHTML=s;
+ $('section').innerHTML=endView(0,open,angle)+endView(1,open,angle);
+}
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sleep=t=>new Promise(r=>setTimeout(r,t));
+async function animate(target,id){
+ while(Math.abs(q-target)>1e-6&&version===id){
+  let a=q,b=q<target?Math.min(target,Math.floor(q)+1):Math.max(target,Math.ceil(q)-1);
+  state=b;status();
+  let t=performance.now(),d=reduced?0:Math.abs(b-a)*980;
+  await new Promise(done=>{
+   function frame(now){
+    if(version!==id){done();return}
+    let u=d?Math.min(1,Math.max(0,(now-t)/d)):1;
+    q=a+(b-a)*u*u*(3-2*u);draw();
+    if(u<1)requestAnimationFrame(frame);else done();
+   }requestAnimationFrame(frame)
+  });
+ }
+ if(version===id){state=target;status()}
+}
+for(const b of document.querySelectorAll('[data-state]'))b.onclick=()=>{running=false;animate(+b.dataset.state,++version)};
+$('ghost').onchange=draw;
+$('dir').onclick=()=>{back=!back;running=false;status();animate(0,++version)};
+$('replay').onclick=async()=>{
+ let id=++version;
+ if(running){running=false;state=Math.round(q);status();animate(state,id);return}
+ running=true;status();
+ for(const k of [0,1,2,1,0]){
+  if(version!==id)return;
+  await animate(k,id);
+  if(version!==id)return;
+  await sleep(k===2?2200:1050)
+ }
+ if(version===id){running=false;status()}
+};
+setLang(startupLanguage());
+</script></body></html>
